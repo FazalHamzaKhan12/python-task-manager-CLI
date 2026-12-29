@@ -32,11 +32,11 @@ jobs:
                   ruff check .
                   ruff format --check .
 
-            - run: mkdir -p reports
+            - name: Create Reports Directory
+              run: mkdir -p reports
             - name: Running pytest
               run: |
-                  pip install pytest
-                  pytest > reports/pytest.txt
+                  pytest | tee reports/pytest.txt
 
             - name: Upload Artifacts
               if: always()
